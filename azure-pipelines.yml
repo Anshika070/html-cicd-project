@@ -1,0 +1,41 @@
+
+# Pipeline name
+trigger:
+- main
+
+# Machine to run the pipeline
+pool:
+  vmImage: ubuntu-latest
+
+# Steps to execute
+steps:
+
+# Step 1: Download code from GitHub
+- checkout: self
+
+# Step 2: Check required project files
+- script: |
+    test -f index.html
+    test -f style.css
+    test -f script.js
+  displayName: 'Check project files'
+
+# Step 3: Validate HTML declaration
+- script: |
+    grep -qi '<!DOCTYPE html>' index.html
+  displayName: 'Check HTML declaration'
+
+# Step 4: Verify CSS reference
+- script: |
+    grep -q 'style.css' index.html
+  displayName: 'Check CSS reference'
+
+# Step 5: Verify JavaScript reference
+- script: |
+    grep -q 'script.js' index.html
+  displayName: 'Check JavaScript reference'
+
+# Step 6: Display success message
+- script: |
+    echo "All website checks passed!"
+  displayName: 'CI success'
