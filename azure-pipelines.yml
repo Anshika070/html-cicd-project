@@ -61,6 +61,16 @@ steps:
     downloadType: 'single'
     artifactName: 'website-package'
     downloadPath: '$(Pipeline.Workspace)'
+    
+    # Temporary step: Inspect downloaded artifact
+- script: |
+    echo "Pipeline workspace:"
+    echo "$(Pipeline.Workspace)"
+    echo "Workspace contents:"
+    ls -la "$(Pipeline.Workspace)"
+    echo "Find website files:"
+    find "$(Pipeline.Workspace)" -maxdepth 5 -type f
+  displayName: 'Inspect downloaded website files'
 
 # Step 10: Deploy website to Azure Static Web Apps
 - task: AzureStaticWebApp@0
