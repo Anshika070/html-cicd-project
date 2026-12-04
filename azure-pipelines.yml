@@ -71,13 +71,15 @@ steps:
     echo "Find website files:"
     find "$(Pipeline.Workspace)" -maxdepth 5 -type f
   displayName: 'Inspect downloaded website files'
-
+  
 # Step 10: Deploy website to Azure Static Web Apps
 - task: AzureStaticWebApp@0
   displayName: 'Deploy to Azure Static Web App'
   inputs:
+    workingDirectory: '$(Pipeline.Workspace)'
     azure_static_web_apps_api_token: $(AZURE_STATIC_WEB_APPS_API_TOKEN)
-    app_location: '../website-package'
+    app_location: 'website-package'
     api_location: ''
     output_location: ''
     skip_app_build: true
+    skip_api_build: true
