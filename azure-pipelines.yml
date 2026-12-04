@@ -39,3 +39,18 @@ steps:
 - script: |
     echo "All website checks passed!"
   displayName: 'CI success'
+  
+# Step 7: Copy website files into staging directory
+- script: |
+    mkdir -p $(Build.ArtifactStagingDirectory)/website
+    cp index.html style.css script.js $(Build.ArtifactStagingDirectory)/website/
+  displayName: 'Prepare website artifact'
+
+# Step 8: Publish build artifact
+- task: PublishBuildArtifacts@1
+  inputs:
+    PathtoPublish: '$(Build.ArtifactStagingDirectory)/website'
+    ArtifactName: 'website-package'
+    publishLocation: 'Container'
+  displayName: 'Publish website artifact'
+
